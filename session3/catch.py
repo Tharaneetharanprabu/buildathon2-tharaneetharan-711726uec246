@@ -9,6 +9,7 @@ paddle = pygame.Rect(350, 550, 100, 20)
 ball = pygame.Rect(random.randint(0, WIDTH - 30), 0, 30, 30)
 ball_speed = 5   
 score = 0
+missed = 0
 font = pygame.font.SysFont(None, 40)
 running = True
 while running:
@@ -25,6 +26,7 @@ while running:
     paddle.clamp_ip(screen.get_rect())     # stay inside the window
     ball.y += ball_speed
     if ball.top > HEIGHT:                  # fell off the bottom
+        missed += 1
         ball.topleft = (random.randint(0, WIDTH - 30), 0)
     if paddle.colliderect(ball):           # caught it!
         score += 1
@@ -33,7 +35,7 @@ while running:
     screen.fill((20, 20, 35))
     pygame.draw.rect(screen, (0, 200, 255), paddle, border_radius=6)
     pygame.draw.ellipse(screen, (255, 200, 0), ball)
-    text = font.render(f"Score: {score}   Missed: {missed}", True, (255, 255, 255))
+    text = font.render(f"Score: {score}    Missed: {missed}", True, (255, 255, 255))
     screen.blit(text, (10, 10))
     pygame.display.flip()
     clock.tick(60)
